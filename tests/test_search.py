@@ -76,3 +76,10 @@ def test_bad_page_parameters_are_rejected():
         response = client.get(f"/jobs?{query}")
         assert response.status_code == 400, query
         assert "positive" in response.get_json()["error"]
+
+def test_home_page_and_its_files_are_served():
+    client = app.test_client()
+    for path in ("/", "/static/app.js", "/static/style.css"):
+        response = client.get(path)
+        assert response.status_code == 200, path
+        response.close()

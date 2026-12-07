@@ -1,4 +1,4 @@
-"""HTTP endpoint for the job feed: GET /jobs?city=Pune&q=analyst&page=2&per_page=10"""
+"""Web app for the job feed: the page at / and GET /jobs?city=Pune&q=analyst&page=2&per_page=10"""
 from __future__ import annotations
 
 import math
@@ -51,6 +51,10 @@ def create_app(jobs: list[Job] | None = None) -> Flask:
     app = Flask(__name__)
     # Load once at startup, not on every request.
     all_jobs = load() if jobs is None else jobs
+
+    @app.get("/")
+    def home() -> Response:
+        return app.send_static_file("index.html")
 
     @app.get("/jobs")
     def list_jobs() -> Response:

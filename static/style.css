@@ -1,0 +1,60 @@
+/* Mobile first: the base rules are for phones; wider screens are adjusted at the end. */
+:root {
+  --bg: #f5f6f8;
+  --card: #fff;
+  --text: #1c2230;
+  --muted: #5b6475;
+  --border: #d9dde5;
+  --accent: #1d4ed8;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 1rem;
+  background: var(--bg);
+  color: var(--text);
+  font: 1rem/1.5 system-ui, sans-serif;
+}
+
+header, main { max-width: 60rem; margin: 0 auto; }
+h1 { margin: 0; font-size: 1.5rem; }
+header p, #status { color: var(--muted); }
+
+form { display: grid; gap: 0.75rem; }
+label { display: grid; gap: 0.25rem; font-weight: 600; }
+
+/* 16px text stops iPhones zooming in; 44px height is easy to tap. */
+input, select, button {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--card);
+  color: inherit;
+  font: inherit;
+}
+
+button { cursor: pointer; color: var(--accent); font-weight: 600; }
+[hidden] { display: none !important; }
+
+#jobs { display: grid; gap: 0.75rem; margin: 0 0 0.75rem; padding: 0; list-style: none; }
+
+.job {
+  padding: 1rem;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow-wrap: anywhere;
+}
+
+.job h2 { margin: 0; font-size: 1.05rem; }
+.job p { margin: 0.25rem 0 0; color: var(--muted); }
+.job a { display: inline-block; margin-top: 0.5rem; padding: 0.5rem 0; color: var(--accent); font-weight: 600; }
+
+@media (min-width: 40rem) {
+  form { grid-template-columns: 2fr 1fr; }
+  #jobs { grid-template-columns: 1fr 1fr; }
+}

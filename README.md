@@ -3,6 +3,7 @@
 A small Python job feed. `jobfeed/feed.py` cleans `data/jobs.json` (325 fictional posts) into a fresher-only feed.
 See `ISSUE.md` for the task and `NOTES.md` for what changed.
 
+Live page: https://job-feed-i93o.onrender.com
 Live API: https://job-feed-i93o.onrender.com/jobs
 (free hosting, so the first request after a quiet period can take about a minute).
 
@@ -12,7 +13,8 @@ Live API: https://job-feed-i93o.onrender.com/jobs
     pytest -q
     python app.py
 
-Then open http://127.0.0.1:5000/jobs?city=Pune&q=analyst
+Then open http://127.0.0.1:5000 for the page, or http://127.0.0.1:5000/jobs?city=Pune&q=analyst for the API.
+The page is plain HTML, CSS and JavaScript in `static/` (no build step) and gets its data from `/jobs`.
 
 Both query parameters are optional: `city` (any spelling, e.g. `bangalore`) and `q` (text in the job title).
 The response is a JSON list of fresher posts, newest first.
