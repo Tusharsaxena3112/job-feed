@@ -5,7 +5,7 @@ See `ISSUE.md` for the task and `NOTES.md` for what changed.
 
 ## Run
 
-    pip install -r requirements.txt pytest
+    pip install -r requirements-dev.txt
     pytest -q
     python app.py
 

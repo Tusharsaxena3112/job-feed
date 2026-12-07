@@ -1,4 +1,4 @@
-from app import app
+from app import app, create_app
 from jobfeed.feed import search
 
 def job(**changes):
@@ -41,3 +41,11 @@ def test_jobs_endpoint():
     found = response.get_json()
     assert found
     assert all(j["city"] == "Pune" and "analyst" in j["title"].lower() for j in found)
+
+def test_blank_filters_are_ignored():
+    jobs = [job()]
+    assert len(search(jobs, city="  ", role_contains="  ")) == 1
+
+def test_endpoint_with_its_own_data():
+    client = create_app([job(city="bangalore")]).test_client()
+    assert [j["city"] for j in client.get("/jobs?city=%20").get_json()] == ["Bengaluru"]
