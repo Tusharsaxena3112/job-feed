@@ -1,0 +1,8 @@
+- **Broke:** city aliases were case-sensitive; "0-2 yrs" was judged on the last number; duplicate matching missed case, spaces and city spelling.
+- **Hidden bug:** dedupe ran before filtering, so a senior post could hide a fresher one (no test caught it; feed goes from 164 to 176 posts).
+- **Fixed:** all of the above. The order is now filter → sort newest first → dedupe, keeping the newest matching copy.
+- **Added:** `search()`, `GET /jobs?city=&q=` (Flask, `app.py`) and `tests/test_search.py`. Original tests are unedited.
+- **Threw away:** the separate logic in `fresher_feed()`; it now just calls `search()`.
+- **Duplicates:** same company, title and city count as one post; the URL is ignored.
+- **Senior titles:** eligibility comes from the experience field, so 17 "Senior" posts open to freshers stay in.
+- **AI use:** Claude Code helped find and fix the bugs, write the code and tests, and draft these notes.

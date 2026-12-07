@@ -1,0 +1,15 @@
+# job-feed-starter (practice repo for a hiring task)
+
+A small Python job feed. `jobfeed/feed.py` cleans `data/jobs.json` (325 fictional posts) into a fresher-only feed.
+See `ISSUE.md` for the task and `NOTES.md` for what changed.
+
+## Run
+
+    pip install -r requirements.txt pytest
+    pytest -q
+    python app.py
+
+Then open http://127.0.0.1:5000/jobs?city=Pune&q=analyst
+
+Both query parameters are optional: `city` (any spelling, e.g. `bangalore`) and `q` (text in the job title).
+The response is a JSON list of fresher posts, newest first.
