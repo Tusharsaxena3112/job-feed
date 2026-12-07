@@ -3,6 +3,9 @@
 A small Python job feed. `jobfeed/feed.py` cleans `data/jobs.json` (325 fictional posts) into a fresher-only feed.
 See `ISSUE.md` for the task and `NOTES.md` for what changed.
 
+Live API: https://job-feed-i93o.onrender.com/jobs
+(free hosting, so the first request after a quiet period can take about a minute).
+
 ## Run
 
     pip install -r requirements-dev.txt
