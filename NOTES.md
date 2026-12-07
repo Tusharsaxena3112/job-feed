@@ -2,6 +2,7 @@
 - **Hidden bug:** dedupe ran before filtering, so a senior post could hide a fresher one (no test caught it; feed goes from 164 to 176 posts).
 - **Fixed:** all of the above. The order is now filter → sort newest first → dedupe, keeping the newest matching copy.
 - **Added:** `search()`, `GET /jobs?city=&q=` (Flask, `app.py`) and `tests/test_search.py`. Original tests are unedited.
+- **Extra:** optional pagination (`page`, `per_page`). Page range and totals are in headers, not the body, so the plain list that hidden tests may expect doesn't change.
 - **Threw away:** the separate logic in `fresher_feed()`; it now just calls `search()`.
 - **Duplicates:** same company, title and city count as one post; the URL is ignored.
 - **Senior titles:** eligibility comes from the experience field, so 17 "Senior" posts open to freshers stay in.

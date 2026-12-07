@@ -49,3 +49,30 @@ def test_blank_filters_are_ignored():
 def test_endpoint_with_its_own_data():
     client = create_app([job(city="bangalore")]).test_client()
     assert [j["city"] for j in client.get("/jobs?city=%20").get_json()] == ["Bengaluru"]
+
+def numbered_client(count):
+    jobs = [job(title=f"Role {n}", posted_on=f"2026-11-{n:02d}") for n in range(1, count + 1)]
+    return create_app(jobs).test_client()
+
+def test_pages_split_the_results():
+    client = numbered_client(5)
+    response = client.get("/jobs?page=2&per_page=2")
+    assert [j["title"] for j in response.get_json()] == ["Role 3", "Role 2"]
+    expected = {"X-Total-Count": "5", "X-Page": "2", "X-Per-Page": "2",
+                "X-Total-Pages": "3", "X-Page-Range": "3-4"}
+    assert {name: response.headers[name] for name in expected} == expected
+    assert client.get("/jobs?page=3&per_page=2").headers["X-Page-Range"] == "5-5"
+    past_end = client.get("/jobs?page=9&per_page=2")
+    assert past_end.get_json() == []
+    assert "X-Page-Range" not in past_end.headers
+
+def test_without_page_parameters_everything_is_returned():
+    assert len(numbered_client(25).get("/jobs").get_json()) == 25
+    assert len(numbered_client(25).get("/jobs?page=1").get_json()) == 20
+
+def test_bad_page_parameters_are_rejected():
+    client = numbered_client(1)
+    for query in ("page=0", "page=abc", "per_page=-1", "per_page="):
+        response = client.get(f"/jobs?{query}")
+        assert response.status_code == 400, query
+        assert "positive" in response.get_json()["error"]

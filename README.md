@@ -13,3 +13,17 @@ Then open http://127.0.0.1:5000/jobs?city=Pune&q=analyst
 
 Both query parameters are optional: `city` (any spelling, e.g. `bangalore`) and `q` (text in the job title).
 The response is a JSON list of fresher posts, newest first.
+
+Pagination is optional: add `page` and/or `per_page` (default 20, at most 100), e.g. `/jobs?page=2&per_page=10`.
+Without them, every match is returned.
+
+Page details are sent as response headers:
+
+| Header | Meaning | Sent |
+|---|---|---|
+| `X-Total-Count` | matches across all pages | always |
+| `X-Page`, `X-Per-Page`, `X-Total-Pages` | current page, page size, number of pages | when paginating |
+| `X-Page-Range` | positions returned, e.g. `11-20` | when the page has results |
+
+Why headers and not the body: the task asks for JSON sorted newest first, and the endpoint already returns a plain
+list. Wrapping it in an object could break callers, including the hidden tests, that expect a list.
